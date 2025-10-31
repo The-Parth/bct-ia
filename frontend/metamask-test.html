@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaMask Detection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .status {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 MetaMask Detection Test</h1>
+    
+    <div id="status"></div>
+    
+    <h2>Test Results:</h2>
+    <div id="results"></div>
+    
+    <button onclick="testConnection()">Test MetaMask Connection</button>
+    
+    <h2>Debug Information:</h2>
+    <pre id="debug"></pre>
+
+    <script>
+        function updateStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.className = 'status ' + type;
+            statusDiv.innerHTML = message;
+        }
+
+        function addResult(test, result, details) {
+            const resultsDiv = document.getElementById('results');
+            const resultItem = document.createElement('div');
+            resultItem.className = 'status ' + (result ? 'success' : 'error');
+            resultItem.innerHTML = `
+                <strong>${test}:</strong> ${result ? '✅ PASS' : '❌ FAIL'}<br>
+                ${details ? '<small>' + details + '</small>' : ''}
+            `;
+            resultsDiv.appendChild(resultItem);
+        }
+
+        function updateDebug(info) {
+            document.getElementById('debug').textContent = JSON.stringify(info, null, 2);
+        }
+
+        // Run tests on page load
+        window.addEventListener('load', async function() {
+            console.log('🔍 Starting MetaMask detection tests...');
+            
+            const debugInfo = {
+                userAgent: navigator.userAgent,
+                timestamp: new Date().toISOString(),
+                windowEthereum: typeof window.ethereum,
+                isMetaMask: window.ethereum?.isMetaMask,
+                ethereum: {}
+            };
+
+            // Test 1: Check if window.ethereum exists
+            const hasEthereum = typeof window.ethereum !== 'undefined';
+            addResult(
+                'Test 1: window.ethereum exists',
+                hasEthereum,
+                hasEthereum ? 'Ethereum provider found' : 'No Ethereum provider detected'
+            );
+
+            if (hasEthereum) {
+                debugInfo.ethereum = {
+                    isMetaMask: window.ethereum.isMetaMask,
+                    isConnected: window.ethereum.isConnected ? window.ethereum.isConnected() : 'N/A',
+                    chainId: window.ethereum.chainId,
+                    selectedAddress: window.ethereum.selectedAddress
+                };
+
+                // Test 2: Check if it's MetaMask
+                const isMetaMask = window.ethereum.isMetaMask === true;
+                addResult(
+                    'Test 2: Is MetaMask',
+                    isMetaMask,
+                    isMetaMask ? 'MetaMask extension detected' : 'Provider is not MetaMask'
+                );
+
+                // Test 3: Check connection status
+                try {
+                    const isConnected = window.ethereum.isConnected();
+                    addResult(
+                        'Test 3: Connection status',
+                        isConnected,
+                        isConnected ? 'MetaMask is connected' : 'MetaMask is not connected'
+                    );
+                } catch (error) {
+                    addResult('Test 3: Connection status', false, 'Error: ' + error.message);
+                }
+
+                // Test 4: Get accounts
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                    debugInfo.ethereum.accounts = accounts;
+                    addResult(
+                        'Test 4: Get accounts',
+                        true,
+                        accounts.length > 0 ? 
+                            `${accounts.length} account(s) connected: ${accounts[0]}` : 
+                            'No accounts connected (need to connect wallet)'
+                    );
+                } catch (error) {
+                    addResult('Test 4: Get accounts', false, 'Error: ' + error.message);
+                    debugInfo.ethereum.accountsError = error.message;
+                }
+
+                updateStatus('✅ MetaMask is installed and working!', 'success');
+            } else {
+                updateStatus('❌ MetaMask NOT detected! Please install MetaMask extension.', 'error');
+                debugInfo.recommendation = 'Install MetaMask from https://metamask.io/download/';
+            }
+
+            updateDebug(debugInfo);
+        });
+
+        async function testConnection() {
+            if (typeof window.ethereum === 'undefined') {
+                alert('❌ MetaMask not detected!\n\nPlease install MetaMask extension and reload the page.');
+                return;
+            }
+
+            try {
+                updateStatus('⏳ Requesting account access...', 'info');
+                
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                
+                if (accounts.length > 0) {
+                    updateStatus(
+                        `✅ Successfully connected!\n\nAccount: ${accounts[0]}`,
+                        'success'
+                    );
+                    
+                    // Reload tests
+                    location.reload();
+                } else {
+                    updateStatus('❌ No accounts found. Please unlock MetaMask.', 'error');
+                }
+            } catch (error) {
+                console.error('Connection error:', error);
+                updateStatus(
+                    `❌ Connection failed!\n\nError: ${error.message}`,
+                    'error'
+                );
+            }
+        }
+    </script>
+</body>
+</html>

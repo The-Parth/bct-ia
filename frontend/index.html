@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAuth - Decentralized Authentication</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-shield-lock-fill"></i> DAuth
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light ms-2" id="connectWalletBtn">
+                            <i class="bi bi-wallet2"></i> Connect Wallet
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4">Blockchain-Based Decentralized Authentication</h1>
+            <p class="lead mb-5">Secure, trustless, and transparent identity verification for Web 3.0</p>
+            <div id="walletStatus" class="alert alert-info d-none" role="alert"></div>
+            <div id="authSection" class="d-none">
+                <button class="btn btn-primary btn-lg me-3" data-bs-toggle="modal" data-bs-target="#registerModal">
+                    <i class="bi bi-person-plus-fill"></i> Register
+                </button>
+                <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Key Features</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-shield-check feature-icon text-primary"></i>
+                            <h5 class="card-title">Trustless Authentication</h5>
+                            <p class="card-text">Authentication verified by all participating nodes without centralized authority</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-key-fill feature-icon text-success"></i>
+                            <h5 class="card-title">Password-less Option</h5>
+                            <p class="card-text">Authenticate using cryptographic signatures via MetaMask wallet</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-lock-fill feature-icon text-danger"></i>
+                            <h5 class="card-title">Immutable Records</h5>
+                            <p class="card-text">All authentication records stored immutably on the blockchain</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">How It Works</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="step-number">1</div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Connect Your Wallet</h5>
+                            <p>Connect your MetaMask wallet to interact with the DAuth system</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="step-number">2</div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Register Your Identity</h5>
+                            <p>Create your decentralized identity with your credentials</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="step-number">3</div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Authenticate Securely</h5>
+                            <p>Login using your wallet address or username/password</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="step-number">4</div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Access Your Profile</h5>
+                            <p>View and manage your decentralized identity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Dashboard (Hidden by default) -->
+    <section id="userDashboard" class="py-5 bg-light d-none">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0"><i class="bi bi-person-circle"></i> User Dashboard</h4>
+                        </div>
+                        <div class="card-body">
+                            <div id="userProfile">
+                                <!-- User profile will be loaded here -->
+                            </div>
+                            <hr>
+                            <button class="btn btn-danger" id="logoutBtn">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-person-plus-fill"></i> Register New User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="regUsername" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="regPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="regPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Wallet Address (Auto-filled)</label>
+                            <input type="text" class="form-control" id="regAddress" readonly>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Your password will be hashed using Keccak-256 before storing on blockchain
+                        </div>
+                        <div id="registerError" class="alert alert-danger d-none"></div>
+                        <div id="registerSuccess" class="alert alert-success d-none"></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="registerSubmitBtn">
+                        <span class="spinner-border spinner-border-sm d-none" id="registerSpinner"></span>
+                        Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-box-arrow-in-right"></i> Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#walletLogin">
+                                <i class="bi bi-wallet2"></i> Wallet Login
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#credentialLogin">
+                                <i class="bi bi-key-fill"></i> Username/Password
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <!-- Wallet Login -->
+                        <div class="tab-pane fade show active" id="walletLogin">
+                            <div class="text-center py-4">
+                                <i class="bi bi-wallet2" style="font-size: 4rem; color: #0d6efd;"></i>
+                                <h5 class="mt-3">Login with MetaMask</h5>
+                                <p class="text-muted">Click the button below to authenticate using your wallet address</p>
+                                <button class="btn btn-primary" id="walletLoginBtn">
+                                    <i class="bi bi-box-arrow-in-right"></i> Login with Wallet
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Credential Login -->
+                        <div class="tab-pane fade" id="credentialLogin">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="loginUsername" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="loginPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <span class="spinner-border spinner-border-sm d-none" id="loginSpinner"></span>
+                                    Login
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="loginError" class="alert alert-danger d-none mt-3"></div>
+                    <div id="loginSuccess" class="alert alert-success d-none mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 DAuth - Decentralized Authentication System</p>
+            <p class="mb-0"><small>Built with Blockchain Technology for Web 3.0</small></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Ethers.js -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <!-- Custom JS -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
